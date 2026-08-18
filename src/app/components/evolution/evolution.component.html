@@ -1,0 +1,38 @@
+<div class="evolution-panel">
+  <div class="evolution-header">
+    <div class="stage-display">
+      <span class="stage-icon" [style.animation]="'pulseStage 2s ease-in-out infinite'">{{ currentStageIcon }}</span>
+      <div class="stage-info">
+        <h3 class="stage-name">{{ currentStage }}</h3>
+        <div class="stage-progress">
+          <div class="stage-progress-fill" [style.width.%]="nextStageProgress"></div>
+        </div>
+        <span class="stage-points">{{ totalPoints }} очков</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="components-grid">
+    <div
+      class="sphere-card"
+      *ngFor="let item of sphereProgress"
+      [style.borderColor]="item.color"
+      [class.zero]="item.points === 0"
+    >
+      <div class="sphere-header">
+        <span class="sphere-name">{{ item.sphere }}</span>
+        <span class="sphere-points" [style.color]="item.color">{{ item.points }}</span>
+      </div>
+      <div class="sphere-body">
+        <span class="sphere-component">{{ item.component }}</span>
+      </div>
+      <div class="sphere-bar">
+        <div
+          class="sphere-bar-fill"
+          [style.width.%]="item.points > 0 ? (item.points / getMaxPoints()) * 100 : 0"
+          [style.backgroundColor]="item.color"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>

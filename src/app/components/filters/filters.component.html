@@ -1,0 +1,111 @@
+<div class="filters-panel">
+  <div class="filters-header">
+    <h2 class="filters-title">🔍 Фильтры</h2>
+    <span *ngIf="isFiltering" class="filter-indicator">Активен</span>
+  </div>
+
+  <!-- Поиск -->
+  <div class="filter-section">
+    <input
+      class="filter-input"
+      [(ngModel)]="criteria.search"
+      (ngModelChange)="onSearchChange()"
+      placeholder="🔎 Поиск по названию..."
+    />
+  </div>
+
+  <!-- Статус -->
+  <div class="filter-section">
+    <label class="filter-label">Статус</label>
+    <div class="filter-chips">
+      <button
+        class="chip"
+        [class.active]="isStatusSelected('todo')"
+        (click)="toggleStatus('todo')"
+      >📋 К выполнению</button>
+      <button
+        class="chip"
+        [class.active]="isStatusSelected('in-progress')"
+        (click)="toggleStatus('in-progress')"
+      >🔥 В процессе</button>
+      <button
+        class="chip"
+        [class.active]="isStatusSelected('done')"
+        (click)="toggleStatus('done')"
+      >✅ Выполнено</button>
+    </div>
+  </div>
+
+  <!-- Приоритет -->
+  <div class="filter-section">
+    <label class="filter-label">Приоритет</label>
+    <div class="filter-chips">
+      <button
+        class="chip"
+        [class.active]="isPrioritySelected('low')"
+        (click)="togglePriority('low')"
+      >🟢 Низкий</button>
+      <button
+        class="chip"
+        [class.active]="isPrioritySelected('medium')"
+        (click)="togglePriority('medium')"
+      >🟡 Средний</button>
+      <button
+        class="chip"
+        [class.active]="isPrioritySelected('high')"
+        (click)="togglePriority('high')"
+      >🔴 Высокий</button>
+    </div>
+  </div>
+
+  <!-- Сферы -->
+  <div class="filter-section">
+    <label class="filter-label">Сферы</label>
+    <div class="filter-chips">
+      <button
+        *ngFor="let sphere of spheres"
+        class="chip"
+        [class.active]="isSphereSelected(sphere)"
+        (click)="toggleSphere(sphere)"
+      >{{ sphere }}</button>
+    </div>
+  </div>
+
+  <!-- Теги -->
+  <div class="filter-section" *ngIf="availableTags.length > 0">
+    <label class="filter-label">Теги</label>
+    <div class="filter-chips">
+      <button
+        *ngFor="let tag of availableTags"
+        class="chip"
+        [class.active]="isTagSelected(tag)"
+        (click)="toggleTag(tag)"
+      >#{{ tag }}</button>
+    </div>
+  </div>
+
+  <!-- Действия -->
+  <div class="filter-actions">
+    <button class="btn btn-secondary" (click)="clearFilters()">🗑️ Сбросить</button>
+  </div>
+
+  <!-- Пресеты -->
+  <div class="filter-section presets-section">
+    <label class="filter-label">Сохранённые фильтры</label>
+    <div class="preset-list">
+      <div *ngFor="let preset of presets" class="preset-item">
+        <button class="preset-btn" (click)="applyPreset(preset)">{{ preset.name }}</button>
+        <button class="preset-delete" (click)="deletePreset(preset)" title="Удалить">✕</button>
+      </div>
+    </div>
+    <div class="preset-save-row">
+      <input
+        class="filter-input"
+        [(ngModel)]="newPresetName"
+        placeholder="Название фильтра"
+        (keyup.enter)="savePreset()"
+      />
+      <button class="btn btn-primary" (click)="savePreset()">💾 Сохранить</button>
+    </div>
+  </div>
+</div>

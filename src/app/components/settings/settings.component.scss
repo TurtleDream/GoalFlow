@@ -1,0 +1,244 @@
+.settings-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e8e0f5;
+  max-width: 700px;
+}
+
+.settings-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  color: #5c3d8e;
+  margin: 0 0 20px 0;
+}
+
+.settings-message {
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  background: #e8f5e9;
+  color: #2e7d32;
+
+  &.error {
+    background: #ffebee;
+    color: #c62828;
+  }
+}
+
+.settings-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f0e9ff;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+.section-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  color: #5c3d8e;
+  margin: 0 0 16px 0;
+  font-size: 18px;
+}
+
+.subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 10px 0;
+}
+
+.setting-row {
+  margin-bottom: 14px;
+
+  .setting-label {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #777;
+    margin-bottom: 6px;
+  }
+
+  .settings-hint {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    color: #aaa;
+    margin: 6px 0 0 0;
+  }
+}
+
+.setting-select {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 2px solid #e0d5f5;
+  border-radius: 12px;
+  background: #faf8ff;
+  color: #333;
+  outline: none;
+  width: 100%;
+  max-width: 300px;
+
+  &:focus {
+    border-color: #7c4dff;
+  }
+}
+
+.key-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  .setting-input {
+    flex: 1;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 2px solid #e0d5f5;
+    border-radius: 12px;
+    background: #faf8ff;
+    color: #333;
+    outline: none;
+
+    &:focus {
+      border-color: #7c4dff;
+    }
+  }
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 2px solid #ccc;
+  border-radius: 25px;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+
+  &.active {
+    background: #e8f5e9;
+    border-color: #81c784;
+    color: #2e7d32;
+  }
+
+  .toggle-text {
+    font-weight: 600;
+  }
+}
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c4dff 0%, #448aff 100%);
+  color: white;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 4px 15px rgba(124, 77, 255, 0.3);
+  }
+}
+
+.btn-ghost {
+  background: #f0e9ff;
+  color: #5c3d8e;
+}
+
+.btn-secondary {
+  background: #f0e9ff;
+  color: #5c3d8e;
+  margin-top: 8px;
+
+  &:hover:not(:disabled) {
+    background: #e5d9ff;
+  }
+}
+
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-export {
+  background: linear-gradient(135deg, #00bcd4 0%, #4dd0e1 100%);
+  color: white;
+
+  &:hover {
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+  }
+}
+
+.import-section {
+  margin-bottom: 16px;
+}
+
+.import-textarea {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  padding: 10px;
+  border: 2px solid #e0d5f5;
+  border-radius: 10px;
+  background: #faf8ff;
+  color: #333;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+
+  &:focus {
+    border-color: #7c4dff;
+  }
+
+  &::placeholder {
+    color: #bbb;
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .key-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+  }
+}

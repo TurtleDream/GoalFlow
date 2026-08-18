@@ -1,0 +1,57 @@
+<div class="pomodoro-float" [class.expanded]="isExpanded">
+  <!-- Свёрнутый вид -->
+  <div class="pomodoro-collapsed" (click)="toggleExpanded()">
+    <span class="pomodoro-icon">🍅</span>
+    <span class="pomodoro-time" [style.color]="getStatusColor()">{{ getFormattedTime() }}</span>
+    <span class="pomodoro-status">{{ getStatusLabel() }}</span>
+  </div>
+
+  <!-- Развёрнутый вид -->
+  <div class="pomodoro-expanded" *ngIf="isExpanded">
+    <div class="pomodoro-header">
+      <span class="pomodoro-icon">🍅</span>
+      <span class="pomodoro-time-large" [style.color]="getStatusColor()">{{ getFormattedTime() }}</span>
+      <button class="close-btn" (click)="toggleExpanded()">✕</button>
+    </div>
+
+    <div class="pomodoro-status" [style.color]="getStatusColor()">
+      {{ getStatusLabel() }}
+      <span *ngIf="state.taskId" class="current-task">— {{ getCurrentTaskTitle() }}</span>
+    </div>
+
+    <!-- Выбор задачи -->
+    <div class="pomodoro-task-select">
+      <select
+        class="pomodoro-select"
+        [(ngModel)]="selectedTaskId"
+        [disabled]="state.isRunning"
+      >
+        <option value="">Выберите задачу...</option>
+        <option *ngFor="let task of tasks" [value]="task.id">
+          {{ task.title.length > 30 ? (task.title.substring(0, 30) + '…') : task.title }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Кнопки управления -->
+    <div class="pomodoro-controls">
+      <button
+        *ngIf="!state.isRunning"
+        class="btn btn-start"
+        (click)="startTimer()"
+        [disabled]="!selectedTaskId"
+      >▶️ Запустить (25 мин)</button>
+      <button
+        *ngIf="state.isRunning"
+        class="btn btn-stop"
+        (click)="stopTimer()"
+      >⏹️ Остановить</button>
+    </div>
+
+    <!-- Инфо -->
+    <div class="pomodoro-info">
+      <p>⏱ По истечении 25 минут — доп. 5 минут без штрафа.</p>
+      <p>Если не остановить вручную — штраф -1 очко эволюции.</p>
+    </div>
+  </div>
+</div>

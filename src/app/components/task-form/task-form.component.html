@@ -1,0 +1,61 @@
+<div class="task-form-panel">
+  <h2 class="form-title">✨ Новая задача</h2>
+
+  <div class="form-row">
+    <input
+      class="form-input"
+      [(ngModel)]="form.title"
+      placeholder="Название задачи *"
+      (keyup.enter)="createTask()"
+    />
+  </div>
+
+  <div class="form-row">
+    <textarea
+      class="form-textarea"
+      [(ngModel)]="form.description"
+      placeholder="Описание (необязательно)"
+      rows="2"
+    ></textarea>
+  </div>
+
+  <div class="form-row form-grid">
+    <select [(ngModel)]="form.sphere" class="form-select">
+      <option *ngFor="let s of spheres" [value]="s">{{ s }}</option>
+    </select>
+    <select [(ngModel)]="form.priority" class="form-select">
+      <option value="low">🟢 Низкий</option>
+      <option value="medium">🟡 Средний</option>
+      <option value="high">🔴 Высокий</option>
+    </select>
+    <select [(ngModel)]="form.status" class="form-select">
+      <option value="todo">К выполнению</option>
+      <option value="in-progress">В процессе</option>
+      <option value="done">Выполнено</option>
+    </select>
+  </div>
+
+  <div class="form-row form-grid">
+    <input
+      class="form-input"
+      type="date"
+      [(ngModel)]="form.deadline"
+      placeholder="Дедлайн"
+    />
+    <input
+      class="form-input"
+      [(ngModel)]="form.tagsInput"
+      placeholder="Теги (через запятую)"
+    />
+    <select [(ngModel)]="form.parentId" class="form-select">
+      <option value="">Без родителя</option>
+      <option *ngFor="let p of getPotentialParents()" [value]="p.id">
+        📁 {{ p.title.length > 25 ? (p.title.substring(0, 25) + '…') : p.title }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn-create" (click)="createTask()">➕ Создать задачу</button>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<div class="ai-panel">
+  <div class="ai-header">
+    <h2 class="ai-title">🤖 AI помощник</h2>
+    <span class="ai-status" [class.active]="aiAvailable">
+      {{ aiAvailable ? '🟢 AI активен' : '⚪ AI не настроен' }}
+    </span>
+  </div>
+
+  <!-- Уведомление, если AI не настроен -->
+  <div *ngIf="showAiNotice()" class="ai-notice">
+    <p>⚠️ AI не настроен. Перейдите в <strong>Настройки</strong>, чтобы ввести API-ключ и выбрать провайдера.</p>
+  </div>
+
+  <!-- Навигация по функциям -->
+  <div class="ai-nav">
+    <button
+      class="ai-nav-btn"
+      [class.active]="activeSection === 'estimate'"
+      (click)="switchSection('estimate')"
+    >📊 Оценка задачи</button>
+    <button
+      class="ai-nav-btn"
+      [class.active]="activeSection === 'decompose'"
+      (click)="switchSection('decompose')"
+    >🔨 Декомпозиция</button>
+    <button
+      class="ai-nav-btn"
+      [class.active]="activeSection === 'report'"
+      (click)="switchSection('report')"
+    >📝 Отчёт</button>
+  </div>
+
+  <!-- Сообщение об ошибке -->
+  <div *ngIf="errorMessage" class="ai-error">
+    <p>❌ {{ errorMessage }}</p>
+  </div>
+
+  <!-- Индикатор загрузки -->
+  <div *ngIf="isLoading" class="ai-loading">
+    <span class="spinner">⏳</span>
+    <span>AI думает...</span>
+  </div>
+
+  <div class="ai-content" [class.blurred]="isLoading">
+    <!-- Оценка задачи -->
+    <div *ngIf="activeSection === 'estimate'" class="ai-section">
+      <h3 class="section-title">📊 Оценка задачи</h3>
+      <p class="section-desc">Введите текст задачи, и AI определит сферу, приоритет, теги и сложность.</p>
+
+      <textarea
+        class="ai-textarea"
+        [(ngModel)]="estimateText"
+        placeholder="Например: Написать отчёт по проекту до пятницы"
+        rows="3"
+      ></textarea>
+
+      <button
+        class="btn btn-primary"
+        (click)="estimateTask()"
+        [disabled]="!estimateText.trim() || isLoading || !aiAvailable"
+      >🤖 Оценить задачу</button>
+
+      <!-- Результат оценки -->
+      <div *ngIf="estimateResult" class="ai-result">
+        <div class="result-item">
+          <span class="result-label">Сфера:</span>
+          <span class="result-value">{{ estimateResult.sphere }}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Приоритет:</span>
+          <span class="result-value">
+            {{ estimateResult.priority === 'high' ? '🔴 Высокий' : (estimateResult.priority === 'medium' ? '🟡 Средний' : '🟢 Низкий') }}
+          </span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Теги:</span>
+          <span class="result-value">
+            <span *ngFor="let tag of estimateResult.tags" class="tag">#{{ tag }}</span>
+          </span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Сложность:</span>
+          <span class="result-value">⭐ {{ estimateResult.complexity }}/10</span>
+        </div>
+        <button class="btn btn-success" (click)="applyEstimate()">✅ Применить и создать задачу</button>
+      </div>
+    </div>
+
+    <!-- Декомпозиция -->
+    <div *ngIf="activeSection === 'decompose'" class="ai-section">
+      <h3 class="section-title">🔨 Декомпозиция</h3>
+      <p class="section-desc">Введите задачу, и AI предложит список подзадач.</p>
+
+      <textarea
+        class="ai-textarea"
+        [(ngModel)]="decomposeText"
+        placeholder="Например: Создать мобильное приложение"
+        rows="3"
+      ></textarea>
+
+      <button
+        class="btn btn-primary"
+        (click)="decomposeTask()"
+        [disabled]="!decomposeText.trim() || isLoading || !aiAvailable"
+      >🤖 Декомпозировать</button>
+
+      <!-- Результат декомпозиции -->
+      <div *ngIf="decomposeResult" class="ai-result">
+        <h4 class="result-title">Предложенные шаги:</h4>
+        <ul class="subtask-list">
+          <li *ngFor="let sub of decomposeResult.subtasks; let i = index" class="subtask-item">
+            <span class="subtask-num">{{ i + 1 }}</span>
+            <span class="subtask-text">{{ sub }}</span>
+          </li>
+        </ul>
+        <button class="btn btn-success" (click)="applyDecomposition()">✅ Создать задачу с подзадачами</button>
+      </div>
+    </div>
+
+    <!-- Отчёт -->
+    <div *ngIf="activeSection === 'report'" class="ai-section">
+      <h3 class="section-title">📝 Генерация отчёта</h3>
+      <p class="section-desc">Выберите период, и AI сформирует отчёт по выполненным задачам.</p>
+
+      <div class="report-dates">
+        <div class="date-field">
+          <label class="field-label">Начало</label>
+          <input
+            class="date-input"
+            type="date"
+            [(ngModel)]="reportStartDate"
+          />
+        </div>
+        <div class="date-field">
+          <label class="field-label">Конец</label>
+          <input
+            class="date-input"
+            type="date"
+            [(ngModel)]="reportEndDate"
+          />
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary"
+        (click)="generateReport()"
+        [disabled]="!reportStartDate || !reportEndDate || isLoading || !aiAvailable"
+      >🤖 Сгенерировать отчёт</button>
+
+      <!-- Результат отчёта -->
+      <div *ngIf="reportResult" class="ai-result report-result">
+        <div class="report-text">{{ reportResult.text }}</div>
+      </div>
+    </div>
+  </div>
+</div>

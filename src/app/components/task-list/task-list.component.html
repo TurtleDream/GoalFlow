@@ -1,0 +1,116 @@
+<div class="task-list-panel">
+  <div class="panel-header">
+    <h2 class="panel-title">🗂️ Задачи</h2>
+    <span class="task-count">{{ tasks.length }} задач</span>
+  </div>
+
+  <div *ngIf="tasks.length === 0" class="empty-state">
+    <p>Создайте первую задачу, чтобы начать эволюцию! 🦠</p>
+  </div>
+
+  <!-- Плоский список задач с отступами по глубине -->
+  <div class="task-tree">
+    <div
+      *ngFor="let task of tasks"
+      class="task-item"
+      [style.marginLeft.px]="getIndentDepth(task.id) * 24"
+      [class.is-done]="task.status === 'done'"
+      [class.overdue-task]="isOverdue(task)"
+    >
+      <!-- Режим редактирования -->
+      <div *ngIf="editingTaskId === task.id; else viewMode" class="edit-mode">
+        <div class="edit-title-row">
+          <input
+            class="edit-input"
+            [(ngModel)]="editForm.title"
+            placeholder="Название"
+          />
+        </div>
+        <textarea
+          class="edit-textarea"
+          [(ngModel)]="editForm.description"
+          placeholder="Описание"
+          rows="2"
+        ></textarea>
+        <div class="edit-row">
+          <select [(ngModel)]="editForm.status" class="edit-select">
+            <option value="todo">К выполнению</option>
+            <option value="in-progress">В процессе</option>
+            <option value="done">Выполнено</option>
+          </select>
+          <select [(ngModel)]="editForm.priority" class="edit-select">
+            <option value="low">Низкий приоритет</option>
+            <option value="medium">Средний приоритет</option>
+            <option value="high">Высокий приоритет</option>
+          </select>
+          <select [(ngModel)]="editForm.sphere" class="edit-select">
+            <option *ngFor="let s of spheres" [value]="s">{{ s }}</option>
+          </select>
+          <input
+            class="edit-input"
+            type="date"
+            [(ngModel)]="editForm.deadline"
+            placeholder="Дедлайн"
+          />
+        </div>
+        <div class="edit-row">
+          <input
+            class="edit-input"
+            [(ngModel)]="editForm.tagsInput"
+            placeholder="Теги (через запятую)"
+          />
+          <select [(ngModel)]="editForm.parentId" class="edit-select">
+            <option value="">Без родителя</option>
+            <option *ngFor="let p of getPotentialParents()" [value]="p.id">
+              {{ p.title.length > 25 ? (p.title.substring(0, 25) + '…') : p.title }}
+            </option>
+          </select>
+        </div>
+        <div class="edit-actions">
+          <button class="btn btn-primary" (click)="saveEdit()">💾 Сохранить</button>
+          <button class="btn btn-secondary" (click)="cancelEdit()">❌ Отмена</button>
+        </div>
+      </div>
+
+      <!-- Режим просмотра -->
+      <ng-template #viewMode>
+        <div class="task-content">
+          <div class="task-main">
+            <span class="task-status-dot" [style.backgroundColor]="getStatusColor(task.status)"></span>
+            <span class="task-title" [title]="task.title">{{ task.title }}</span>
+            <span class="task-priority">{{ getPriorityLabel(task.priority) }}</span>
+          </div>
+          <div class="task-meta">
+            <span class="task-sphere">📍 {{ task.sphere }}</span>
+            <span class="task-time" *ngIf="task.timeSpent > 0">⏱ {{ formatTime(task.timeSpent) }}</span>
+            <span class="task-deadline" *ngIf="task.deadline" [class.overdue]="isOverdue(task)">
+              ⏰ {{ formatDate(task.deadline) }}
+            </span>
+            <span class="task-tags" *ngIf="task.tags.length > 0">
+              <span *ngFor="let tag of task.tags" class="tag">#{{ tag }}</span>
+            </span>
+            <span class="task-status-text" [style.color]="getStatusColor(task.status)">
+              {{ getStatusLabel(task.status) }}
+            </span>
+          </div>
+          <div class="task-actions">
+            <button class="btn btn-icon" title="Редактировать" (click)="startEdit(task)">✏️</button>
+            <button
+              *ngIf="task.status !== 'done'"
+              class="btn btn-icon btn-complete"
+              title="Завершить (+{{ getPriorityPoints(task.priority) }}XP)"
+              (click)="completeTask(task)"
+            >✅</button>
+            <button
+              *ngIf="task.status === 'done'"
+              class="btn btn-icon"
+              title="Вернуть в работу"
+              (click)="reopenTask(task)"
+            >↩️</button>
+            <button class="btn btn-icon btn-delete" title="Удалить" (click)="deleteTask(task)">🗑️</button>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

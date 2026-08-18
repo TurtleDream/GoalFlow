@@ -1,0 +1,144 @@
+.evolution-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 25px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e0d5f5;
+}
+
+.evolution-header {
+  margin-bottom: 20px;
+}
+
+.stage-display {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.stage-icon {
+  font-size: 64px;
+  animation: pulseStage 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.stage-info {
+  flex: 1;
+
+  .stage-name {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #5c3d8e;
+    margin: 0 0 10px 0;
+  }
+
+  .stage-points {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: #7c6ba8;
+    font-size: 14px;
+  }
+}
+
+.stage-progress {
+  height: 14px;
+  background: #f0e9ff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+
+  .stage-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c4dff, #00bcd4, #ff6b6b);
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.sphere-card {
+  background: white;
+  border-radius: 15px;
+  border: 2px solid;
+  padding: 12px;
+  transition: all 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  &.zero {
+    opacity: 0.6;
+  }
+
+  .sphere-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    .sphere-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .sphere-points {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+  }
+
+  .sphere-body {
+    margin-bottom: 10px;
+
+    .sphere-component {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      color: #999;
+      text-transform: lowercase;
+    }
+  }
+
+  .sphere-bar {
+    height: 8px;
+    background: #f0f0f5;
+    border-radius: 6px;
+    overflow: hidden;
+
+    .sphere-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+  }
+}
+
+@keyframes pulseStage {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.15) rotate(-5deg); }
+  50% { transform: scale(0.95) rotate(5deg); }
+  75% { transform: scale(1.1) rotate(-3deg); }
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .components-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stage-icon {
+    font-size: 48px;
+  }
+}

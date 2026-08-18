@@ -1,0 +1,93 @@
+.task-form-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e8e0f5;
+}
+
+.form-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  color: #5c3d8e;
+  margin: 0 0 16px 0;
+  font-size: 20px;
+}
+
+.form-row {
+  margin-bottom: 10px;
+}
+
+.form-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  & > * {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 2px solid #e0d5f5;
+  border-radius: 12px;
+  background: #faf8ff;
+  color: #333;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: #7c4dff;
+    box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.15);
+  }
+
+  &::placeholder {
+    color: #bbb;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-create {
+  background: linear-gradient(135deg, #7c4dff 0%, #448aff 100%);
+  color: white;
+  width: 100%;
+
+  &:hover {
+    box-shadow: 0 4px 15px rgba(124, 77, 255, 0.3);
+  }
+}
+
+.form-actions {
+  margin-top: 12px;
+}

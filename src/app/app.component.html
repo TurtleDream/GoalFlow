@@ -1,0 +1,64 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">🦠</span>
+      <h1 class="title">GoalFlow</h1>
+      <span class="subtitle">Эволюция задач</span>
+    </div>
+    <nav class="tab-nav">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'tasks'"
+        (click)="switchTab('tasks')"
+      >
+        📋 Задачи
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'quests'"
+        (click)="switchTab('quests')"
+      >
+        🏆 Квест лог
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'ai'"
+        (click)="switchTab('ai')"
+      >
+        🤖 AI помощник
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'settings'"
+        (click)="switchTab('settings')"
+      >
+        ⚙️ Настройки
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section *ngIf="activeTab === 'tasks'" class="tab-content">
+      <app-evolution></app-evolution>
+      <div class="tasks-layout">
+        <app-filters (filterChanged)="onFilterChanged($event)"></app-filters>
+        <app-task-form></app-task-form>
+        <app-task-list [filter]="currentFilter"></app-task-list>
+      </div>
+    </section>
+
+    <section *ngIf="activeTab === 'quests'" class="tab-content">
+      <app-quest-log></app-quest-log>
+    </section>
+
+    <section *ngIf="activeTab === 'ai'" class="tab-content">
+      <app-ai-assistant></app-ai-assistant>
+    </section>
+
+    <section *ngIf="activeTab === 'settings'" class="tab-content">
+      <app-settings></app-settings>
+    </section>
+  </main>
+
+  <app-pomodoro-timer></app-pomodoro-timer>
+</div>

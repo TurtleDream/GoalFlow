@@ -1,0 +1,96 @@
+<div class="settings-panel">
+  <h2 class="settings-title">⚙️ Настройки</h2>
+
+  <!-- Сообщение -->
+  <div *ngIf="message" class="settings-message" [class.error]="messageType === 'error'">
+    {{ message }}
+  </div>
+
+  <!-- AI настройки -->
+  <div class="settings-section">
+    <h3 class="section-title">🤖 AI помощник</h3>
+
+    <div class="setting-row">
+      <label class="setting-label">Включить AI</label>
+      <button
+        class="toggle-btn"
+        [class.active]="settings.aiEnabled"
+        (click)="toggleAiEnabled()"
+      >
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">{{ settings.aiEnabled ? 'Включено' : 'Выключено' }}</span>
+      </button>
+    </div>
+
+    <div class="setting-row">
+      <label class="setting-label">Провайдер</label>
+      <select class="setting-select" [(ngModel)]="settings.apiProvider" (ngModelChange)="onProviderChange($event)">
+        <option value="openai">ChatGPT (OpenAI)</option>
+        <option value="yandex">YandexGPT</option>
+        <option value="gigachat">GigaChat</option>
+        <option value="deepseek">DeepSeek</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <label class="setting-label">API-ключ</label>
+      <div class="key-input-row">
+        <input
+          class="setting-input"
+          [type]="showKey ? 'text' : 'password'"
+          [(ngModel)]="settings.apiKey"
+          placeholder="Введите API-ключ"
+        />
+        <button class="btn btn-ghost" (click)="showKey = !showKey">
+          {{ showKey ? '🙈' : '👁️' }}
+        </button>
+        <button class="btn btn-primary" (click)="saveApiKey()">Сохранить</button>
+      </div>
+      <p class="settings-hint">Ключ хранится только в вашем браузере (localStorage).</p>
+    </div>
+  </div>
+
+  <!-- Экспорт / Импорт -->
+  <div class="settings-section">
+    <h3 class="section-title">💾 Экспорт / Импорт</h3>
+
+    <div class="export-buttons">
+      <button class="btn btn-export" (click)="exportJson()">
+        📦 Экспорт JSON
+      </button>
+      <button class="btn btn-export" (click)="exportMarkdown()">
+        📄 Экспорт Markdown
+      </button>
+    </div>
+
+    <div class="import-section">
+      <h4 class="subtitle">Импорт из JSON</h4>
+      <textarea
+        class="import-textarea"
+        [(ngModel)]="importJsonText"
+        placeholder='{"tasks":[...],"evolution":{...},"settings":{...}}'
+        rows="4"
+      ></textarea>
+      <button
+        class="btn btn-secondary"
+        (click)="importJson()"
+        [disabled]="!importJsonText.trim()"
+      >⬆️ Импортировать JSON</button>
+    </div>
+
+    <div class="import-section">
+      <h4 class="subtitle">Импорт из Markdown</h4>
+      <textarea
+        class="import-textarea"
+        [(ngModel)]="importMdText"
+        placeholder="- Задача 1&#10;  - Подзадача 1.1&#10;  - Подзадача 1.2&#10;- Задача 2"
+        rows="4"
+      ></textarea>
+      <button
+        class="btn btn-secondary"
+        (click)="importMarkdown()"
+        [disabled]="!importMdText.trim()"
+      >⬆️ Импортировать Markdown</button>
+    </div>
+  </div>
+</div>

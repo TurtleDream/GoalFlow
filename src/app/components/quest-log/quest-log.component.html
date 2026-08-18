@@ -1,0 +1,65 @@
+<div class="quest-log-panel">
+  <div class="panel-header">
+    <h2 class="panel-title">🏆 Квест лог</h2>
+    <div class="grouping-selector">
+      <button
+        class="group-btn"
+        [class.active]="grouping === 'day'"
+        (click)="grouping = 'day'"
+      >По дням</button>
+      <button
+        class="group-btn"
+        [class.active]="grouping === 'week'"
+        (click)="grouping = 'week'"
+      >По неделям</button>
+    </div>
+  </div>
+
+  <div *ngIf="completedTasks.length === 0" class="empty-state">
+    <p>Пока нет завершённых квестов. Выполните задачу, чтобы получить очки эволюции! 🦠</p>
+  </div>
+
+  <!-- Группировка по дням -->
+  <div *ngIf="grouping === 'day'">
+    <div *ngFor="let group of getGroupedByDay()" class="quest-group">
+      <div class="group-header">
+        <span class="group-date">📅 {{ group.label }}</span>
+        <span class="group-stats">
+          {{ group.tasks.length }} квестов · +{{ getGroupPoints(group.tasks) }} очков · ⏱ {{ formatTime(getGroupTime(group.tasks)) }}
+        </span>
+      </div>
+      <div class="quest-list">
+        <div *ngFor="let task of group.tasks" class="quest-item">
+          <span class="quest-icon">✅</span>
+          <span class="quest-title">{{ task.title }}</span>
+          <span class="quest-sphere-dot" [style.backgroundColor]="getSphereColor(task.sphere)"></span>
+          <span class="quest-sphere">{{ task.sphere }}</span>
+          <span class="quest-points">+{{ task.points }}</span>
+          <span class="quest-time" *ngIf="task.timeSpent > 0">⏱ {{ formatTime(task.timeSpent) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Группировка по неделям -->
+  <div *ngIf="grouping === 'week'">
+    <div *ngFor="let group of getGroupedByWeek()" class="quest-group">
+      <div class="group-header">
+        <span class="group-date">📅 {{ group.label }}</span>
+        <span class="group-stats">
+          {{ group.tasks.length }} квестов · +{{ getGroupPoints(group.tasks) }} очков · ⏱ {{ formatTime(getGroupTime(group.tasks)) }}
+        </span>
+      </div>
+      <div class="quest-list">
+        <div *ngFor="let task of group.tasks" class="quest-item">
+          <span class="quest-icon">✅</span>
+          <span class="quest-title">{{ task.title }}</span>
+          <span class="quest-sphere-dot" [style.backgroundColor]="getSphereColor(task.sphere)"></span>
+          <span class="quest-sphere">{{ task.sphere }}</span>
+          <span class="quest-points">+{{ task.points }}</span>
+          <span class="quest-time" *ngIf="task.timeSpent > 0">⏱ {{ formatTime(task.timeSpent) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
